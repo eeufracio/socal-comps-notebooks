@@ -11,17 +11,17 @@ broker outreach, deal activity, and competitive positioning by market.
 
 - Ingests one or more CoStar sale-comps exports (`.xlsx`) and combines them into a single dataset.
 - Optionally ingests CoStar lease-comp PDF report(s) too — parsed automatically (address, building,
-  lease economics, tenant, and broker contacts) and merged into the same universes as sale deals,
+  lease economics, tenant, and broker contacts) and merged into the same asset classes as sale deals,
   tagged with a **Deal Type** column. Leasing Company → Listing credit, Tenant Representative → Buyer
   credit; Landlord is captured but never credited (property owner, not a broker). Lease $ volume =
   Annual Rent × Term; when Term isn't disclosed (common in real CoStar exports), a median Term for
-  that universe is estimated so a $ figure is still computable, flagged the same way imputed sale
+  that asset class is estimated so a $ figure is still computable, flagged the same way imputed sale
   prices are (**Price Basis: Estimated/Disclosed**).
-- Auto-classifies every deal into a property-type **universe**: Industrial, Multifamily, Retail, and
+- Auto-classifies every deal into a property-type **asset class**: Industrial, Multifamily, Retail, and
   Office each keyword-group (any CoStar subtype or parenthetical — e.g. `Retail (Strip Center)`,
   `Office (CBD)` — collapses into the base type). Every other type (Flex, Land, Hospitality, ...)
-  gets its own universe, also collapsing subsection parentheticals to one universe per base type.
-- Scores every broker per universe and overall, using a configurable weighted formula (deal count,
+  gets its own asset class, also collapsing subsection parentheticals to one asset class per base type.
+- Scores every broker per asset class and overall, using a configurable weighted formula (deal count,
   volume, average deal size).
 - Builds a **Competitive Landscape** tab ranking brokerage *offices* (Firm × City) by production, so
   multi-office firms (e.g. CBRE, JLL) are compared office-to-office rather than blended into one row.
@@ -29,7 +29,7 @@ broker outreach, deal activity, and competitive positioning by market.
   week to week via a master ledger (`broker_recruiting_ledger.csv`) and the prior week's marked-up
   scorecard.
 - Outputs a styled, protected Excel workbook: Dashboard, This Week & Month-to-Date, Top 100 Brokers,
-  Competitive Landscape, one tab per universe, Review Queue, Broker Merges, and a READ ME tab.
+  Competitive Landscape, one tab per asset class, Review Queue, Broker Merges, and a READ ME tab.
 
 ## Requirements
 
